@@ -3,9 +3,9 @@
 FleetFlow is an integrated fleet operations, GPS tracking, route management, delivery Proof of Delivery (POD), maintenance scheduling, and operational reporting platform built for multi-city logistics operations (8 cities).
 
 ## Project Documentation
-- [FleetFlow Software Requirements Specification (SRS).docx](FleetFlow%20Software%20Requirements%20Specification%20(SRS).docx) (`FF-SRS-001`)
-- [FleetFlow Software Design Document (SDD).docx](FleetFlow%20Software%20Design%20Document%20(SDD).docx) (`FF-SDD-001`)
-- [FleetFlow Software Testing and Quality Assurance Document.docx](FleetFlow%20Software%20Testing%20and%20Quality%20Assurance%20Document.docx) (`FF-STQ-001`)
+- [Software Requirements Specification (SRS)](Docs/FleetFlow%20Software%20Requirements%20Specification%20(SRS).docx) (`FF-SRS-001`)
+- [Software Design Document (SDD)](Docs/FleetFlow%20Software%20Design%20Document%20(SDD).docx) (`FF-SDD-001`)
+- [Software Testing and Quality Assurance Document (STQ)](Docs/FleetFlow%20Software%20Testing%20and%20Quality%20Assurance%20Document.docx) (`FF-STQ-001`)
 
 ## Tech Stack
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router, Leaflet + OpenStreetMap, i18n (`EN`, `HI`, `MR`)
@@ -16,33 +16,42 @@ FleetFlow is an integrated fleet operations, GPS tracking, route management, del
 ## Repository Structure
 ```text
 .
+├── Docs/                    # SRS, SDD (with architecture & UI screenshots), and STQ reports
 ├── backend/                 # Express + TypeScript REST API, GPS validator, simulator & monitor
 │   ├── src/
-│   ├── tests/               # Supertest + Vitest API & business rule tests
-│   └── .env.example
+│   └── tests/               # Supertest + Vitest API & business rule tests
 ├── frontend/                # React + Vite + Tailwind + Leaflet web application
-│   ├── src/
-│   └── .env.example
-Readme
+│   └── src/
+└── README.md
 ```
 
 ## Setup
 
 ### 1. Environment Variables
-Create `.env` files from the examples in each workspace:
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
+Create `backend/.env` and `frontend/.env` (both are gitignored):
+
+**`backend/.env`**
+```env
+PORT=4000
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:5173
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+SUPABASE_POD_BUCKET=delivery-proofs
+OSRM_BASE_URL=https://router.project-osrm.org
+NOMINATIM_BASE_URL=https://nominatim.openstreetmap.org
 ```
-- **Never** put `SUPABASE_SERVICE_ROLE_KEY` in `frontend/.env`.
 
-### 2. Supabase Database & Storage Bucket
-In the **Supabase SQL Editor**, run the migrations in order:
-1. `supabase/migrations/001_initial_schema.sql`
-2. `supabase/migrations/002_rls_policies.sql`
-3. `supabase/migrations/003_seed_cities.sql`
+**`frontend/.env`** *(never put `SUPABASE_SERVICE_ROLE_KEY` here)*
+```env
+VITE_API_BASE_URL=http://localhost:4000/api/v1
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
 
-Then create a **private** Storage bucket named `delivery-proofs` (matching `SUPABASE_POD_BUCKET=delivery-proofs` in `backend/.env`).
+### 2. Supabase Storage Bucket
+In Supabase **Storage**, create a **private** bucket named `delivery-proofs` (matching `SUPABASE_POD_BUCKET=delivery-proofs`) for Proof of Delivery photos.
 
 ### 3. Install Dependencies
 ```bash
