@@ -1,0 +1,15 @@
+{
+  "name": "fleetflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FleetFlow — Intelligent Fleet and Vehicle Tracking Management System",
+  "scripts": {
+    "postinstall": "npm --prefix backend install --include=dev",
+    "build": "npm --prefix backend run build",
+    "start": "node backend/dist/index.js",
+    "test": "npm --prefix backend test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
